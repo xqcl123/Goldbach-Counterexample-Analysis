@@ -1,0 +1,484 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Necessary Conditions for Counterexamples to the Binary Goldbach Conjecture},pdfauthor={LJY},pdfsubject={Exploratory analytic number theory preprint},pdfkeywords={Goldbach conjecture, signed exponential sums, prime correlations}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\U}{\mathfrak m}
+\newcommand{\R}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\lcm}{lcm}
+\title[Necessary conditions for Goldbach counterexamples]{Necessary Conditions for Counterexamples to the Binary Goldbach Conjecture: Signed Exponential Sums and Prime-Factor Correlations}
+\author[LJY]{LJY\\{\normalfont\small\ttfamily\NoCaseChange{SchwemmRaborn762@gmail.com}}}
+\email{SchwemmRaborn762@gmail.com}
+\date{26 November 2026 (original research note); English preprint revision}
+\keywords{Binary Goldbach conjecture, Chen's theorem, circle method, minor arcs, Liouville function, sieve methods, prime correlations}
+\begin{document}
+\begin{abstract}
+We investigate necessary conditions for a sufficiently large even integer to fail to be a sum of two primes. A signed weight, supported on primes and products of two distinct large primes, is constructed so that its sign agrees with the negative of the Liouville function and its main terms cancel in arithmetic progressions. Chen's theorem then forces a negative Fourier coefficient of linear order for a hypothetical counterexample. We obtain unconditional major-arc cancellation for logarithmic denominators and a larger major-arc range under the generalized Riemann hypothesis. Double counting and sieve bounds yield common-neighbor conditions of growing order in a graph of prime--semiprime representations. A pointwise minor-arc lower bound of $-N/5$ is sufficient to imply a quantitative lower bound for central Goldbach representations; this estimate is not established here. We give an almost-all estimate, two finite interval-arithmetic checks, and a weaker unconditional pointwise bound. Finally, a density-one subset of the primes is constructed in which the full prime--semiprime graph is preserved along an infinite sequence of even integers, while the corresponding signed minor-arc coefficients differ by a linear amount. This construction identifies a limitation of arguments based solely on the graph, local admissibility, and major-arc cancellation. No proof of the binary Goldbach conjecture is claimed.
+\end{abstract}
+\maketitle
+\noindent\textit{Status.} Exploratory, AI-assisted research preprint; the mathematical arguments and novelty have not undergone independent verification. A detailed disclosure of human and AI contributions should be supplied before formal submission.
+
+\section{Introduction and notation}
+The binary Goldbach conjecture asserts that every even integer greater than two is a sum of two primes. Let $N$ be a sufficiently large even integer. We call $N$ a counterexample if it has no such representation. The objective of this note is to derive necessary conditions for a counterexample and to isolate the estimates that would suffice to rule one out, rather than to assert that those estimates have been proved.
+
+Throughout, $\PP$ denotes the set of primes, $L=\log N$, $l=\log L$, $y=N^{1/10}$, and $e(t)=\exp(2\pi i t)$. All logarithms are natural. The letters $p,q,r,s,u,v,\ell$ denote primes when used as prime summation indices or factors. Write $\Omega(m)$ for the number of prime factors counted with multiplicity and $\lambda(m)=(-1)^{\Omega(m)}$ for the Liouville function. The arithmetic factors used below are
+\[
+ B(N)=\prod_{\substack{\ell\mid N\\\ell>2}}\frac{\ell-1}{\ell-2},\qquad
+ C_2=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right).
+\]
+Let $G(N)$ count ordered representations $p+q=N$, and let $G_c(N)$ count those with both primes at least $N/L^3$. Implied constants are absolute unless dependence is indicated. The only conditional major-arc estimate uses GRH for Dirichlet $L$-functions.
+
+\section{A signed Fourier coefficient}
+For $1\le m\le N$, define a weight supported on primes and nonsquare semiprimes by
+\begin{equation}\label{eq:weight}
+ w_N(q)=(\log q)\sum_{y<r<\sqrt q}\frac1r,\qquad
+ w_N(rs)=-\log s\quad(y<r<s,\ rs\le N),
+\end{equation}
+and set $w_N(m)=0$ elsewhere. The semiprime factorization is unique, and each nonzero weight has sign $-\lambda(m)$. The factor $1/r$ in the positive part is chosen to balance two interval lengths in the major-arc argument. Define
+\[
+ F(\alpha)=\sum_{p\le N}(\log p)e(p\alpha),\qquad
+ W(\alpha)=\sum_{m\le N}w_N(m)e(m\alpha).
+\]
+Orthogonality of the additive characters gives
+\begin{equation}\label{eq:I}
+ I_N=\int_0^1 F(\alpha)W(\alpha)e(-N\alpha)\dd\alpha
+ =\sum_{p<N}(\log p)w_N(N-p)=P_N-S_N,
+\end{equation}
+where $P_N$ and $S_N$ are the nonnegative contributions of the prime and semiprime parts, respectively.
+
+\begin{proposition}\label{prop:chen}
+There is an absolute $c>0$ such that every sufficiently large counterexample satisfies $I_N\le -cN$.
+\end{proposition}
+\begin{proof}
+The quantitative form of Chen's theorem used here \cite[\S1]{halberstam} guarantees at least $c_0N/L^2$ primes $p$ for which $N-p$ is prime or a product of two primes exceeding $y$. For a counterexample only the latter alternative is possible. Discarding $p\le\sqrt N$ and square values of $N-p$ removes at most $2\sqrt N$ terms. Each remaining term is $-(\log p)(\log s)\le-L^2/20$. The desired bound follows.
+\end{proof}
+
+\section{Major-arc cancellation and the minor-arc problem}
+For $Q\ge1$, define $\M(Q;N)$ on the unit circle as the union of the arcs
+\[
+ \left\|\alpha-\frac ad\right\|\le\frac{Q}{dN},
+ \quad 1\le d\le Q,\quad 0\le a<d,\quad (a,d)=1,
+\]
+where $\|x\|$ is the distance to the nearest integer. Let $\U(Q;N)$ be the complement.
+\begin{lemma}[Major-arc cancellation]\label{lem:major}
+Under GRH, with $Q=N^{1/16}$,
+\[
+ \int_{\M(Q;N)}|FW|\dd\alpha\ll N^{15/16}L^2=o(N).
+\]
+Unconditionally, with $Q=L$, the integral is $O(N/L^3)=o(N)$.
+\end{lemma}
+\begin{proof}
+Put $\vartheta(x;d,b)=\sum_{p\le x,\ p\equiv b\ (d)}\log p$ and
+$H_{b,d}(t)=\sum_{m\le t,\ m\equiv b\ (d)}w_N(m)$. Since $d<y$, all nonzero weights have indices coprime to $d$. For a reduced residue class $b$ and a fixed prime $y<r\le\sqrt t$, the contribution to $H_{b,d}(t)$ is exactly
+\begin{align*}
+ &\frac{\vartheta(t;d,b)-\vartheta(r^2;d,b)}r\\
+ &\qquad -\bigl(\vartheta(t/r;d,b\bar r)-\vartheta(r;d,b\bar r)\bigr),
+\end{align*}
+where $\bar r$ is the inverse modulo $d$ (with congruences omitted for $d=1$). Under GRH, the estimate
+$\vartheta(x;d,b)=x/\varphi(d)+O(\sqrt x\,L^2)$ holds uniformly over the range needed here \cite[Corollary 13.8, (13.23)]{mv1}. The main terms cancel for each $r$, since
+\[
+ \frac{t-r^2}{r\varphi(d)}=\frac{t/r-r}{\varphi(d)}.
+\]
+The combined error for that $r$ is $O(\sqrt{t/r}\,L^2)$. Summing with $\sum_{r\le\sqrt t}r^{-1/2}\ll t^{1/4}$ gives $|H_{b,d}(t)|\ll N^{3/4}L^2$. Grouping by residue classes and using partial summation yields
+\[
+ |W(a/d+\beta)|\ll dN^{3/4}L^2(1+N|\beta|).
+\]
+By Chebyshev's bound $|F|\ll N$, integration over the arcs gives
+\[
+ \int_{\M}|FW|\ll N^{3/4}L^2
+ \sum_{d\le Q}\varphi(d)\left(2Q+\frac{Q^2}{d}\right)
+ \ll N^{3/4}Q^3L^2.
+\]
+This proves the conditional assertion. For $Q=L$, the Siegel--Walfisz theorem \cite[Theorem 26]{assing} (with prime powers removed at a cost $O(\sqrt x\log^2 x)$ when passing from $\psi$ to $\vartheta$) gives an error $O(x/L^6)$ at all relevant endpoints $x\ge y$. Summing over $r$ uses $\sum_{y<r\le\sqrt N}1/r\ll1$, and gives $H_{b,d}(t)\ll N/L^6$. Repeating the integration proves the unconditional assertion.
+\end{proof}
+
+Hereafter, unless stated otherwise, set $Q=L$ and
+\begin{equation}\label{eq:J}
+ J_N=\int_{\U(L;N)}F(\alpha)W(\alpha)e(-N\alpha)\dd\alpha.
+\end{equation}
+The arc set is symmetric under $\alpha\mapsto1-\alpha$ and the coefficients are real, so $J_N$ is real. Lemma \ref{lem:major} gives $I_N-J_N=o(N)$, and Proposition \ref{prop:chen} implies $J_N\le-c_1N$ for every sufficiently large counterexample, for some $c_1>0$. The same assertion holds on the larger GRH minor arcs. The negative part of $W$ is the bilinear exponential sum $-\sum_{y<r<s,\ rs\le N}(\log s)e(rs\alpha)$.
+
+Parseval gives $\int_0^1|F|^2\ll NL$. By partial summation and the prime-counting upper bound,
+\[
+ \sum_{N^{1/10}<r\le\sqrt N}\frac1r\ll1,
+ \qquad\int_{N^{1/10}}^{\sqrt N}\frac{\dd t}{t\log t}=\log 5.
+\]
+Thus the squared positive weights sum to $O(NL)$. Uniqueness of the semiprime factorization gives the same bound for the negative weights, since
+\[
+ \sum_{y<r<s,\ rs\le N}(\log s)^2
+ \le L\sum_{y<r\le\sqrt N}\sum_{s\le N/r}\log s\ll NL.
+\]
+Consequently $\int_0^1|W|^2\ll NL$. Cauchy--Schwarz alone gives $|J_N|\ll NL$, which permits a negative deviation of linear order. A pointwise bound $J_N\ge-o(N)$ for every sufficiently large even $N$ would rule out all sufficiently large counterexamples. This estimate is not proved here.
+
+\section{Prime-factor correlations}
+For a hypothetical counterexample $N$, form a bipartite graph with an edge $(u,v)$ when $y<u<v$, $p=N-uv>\sqrt N$ and $p,u,v$ are prime. Let $E$ be its edge count. The argument of Proposition \ref{prop:chen} gives $E\gg N/L^2$.
+\begin{lemma}[Common neighbors]\label{lem:pair}
+There are distinct primes $u_1,u_2>y$ with at least $c_2\sqrt N/L$ common prime neighbors $v>\max(u_1,u_2)$, for an absolute $c_2>0$. In addition, $N-v,N-u_1,N-u_2$ are composite.
+\end{lemma}
+\begin{proof}
+Partition the smaller factors into dyadic intervals $(R,2R]$, with $R=2^j y<\sqrt N$. For one interval write $X,Y$ for the numbers of smaller and larger vertices and $E_R$ for the edge count. Then $X\ll R/L$, $Y\ll N/(RL)$. Let $T$ be the maximum number of common neighbors of two distinct smaller vertices from the same interval. If $d_v$ is the degree of $v$ in that interval, counting ordered distinct pairs gives $\sum_v d_v(d_v-1)\le TX^2$. By Cauchy--Schwarz,
+\[
+ E_R^2\le Y(E_R+TX^2),\qquad E_R\le Y+X\sqrt{TY}.
+\]
+Summing and using $\sum_R R^{-1}\ll y^{-1}$, $\sum_R\sqrt R\ll N^{1/4}$ gives
+\begin{equation}\label{eq:pair}
+ E\ll N^{9/10}/L+N^{3/4}\sqrt T/L^{3/2}.
+\end{equation}
+The first term is $o(N/L^2)$, so $T\gg\sqrt N/L$. The compositeness of the complements follows from the counterexample hypothesis.
+\end{proof}
+
+\subsection{A sieve bound and restriction of the smaller factors}
+The local factors in Chen's lower bound \cite{halberstam} give $E\ge bB(N)N/L^2$ for an absolute $b>0$. Let $E_u$ denote the number of edges with smaller factor $u$.
+\begin{lemma}\label{lem:sieve}
+Uniformly for $y<u<\sqrt N$, one has
+\[
+ E_u\le C\frac{B(N)N}{uL^2}
+\]
+for an absolute $C>0$. There exists a fixed $a\in(2/5,1/2)$ for which the number $E_a$ of edges with $u\le N^a$ is at least $bB(N)N/(2L^2)$ for all sufficiently large counterexamples.
+\end{lemma}
+\begin{proof}
+Take $X=N/u$, $z=N^{1/40}$ and $w=z^{1/10}$. We first record the elementary large-sieve bound used here. For integers in an interval of length $X$ avoiding $\rho_\ell<\ell$ classes modulo each prime $\ell\le w$, with $0\le\rho_\ell\le3$, the arithmetic large sieve \cite[Theorem 16.4]{kedlaya} bounds their number by $(X+z^2)/H$, where $H=\sum_{d\le z}h(d)$, and $h$ is multiplicative, supported on squarefree divisors of $P=\prod_{\ell\le w}\ell$, with $h(\ell)=\rho_\ell/(\ell-\rho_\ell)$. Put $A=\prod_{\ell\le w}(1-\rho_\ell/\ell)^{-1}$. On divisors of $P$, the probabilities $h(d)/A$ select each prime independently with probability $\rho_\ell/\ell$. Mertens' estimate gives
+\[
+ \mathbb E(\log d)=\sum_{\ell\le w}\frac{\rho_\ell\log\ell}{\ell}
+ \le3\log w+O(1)<\tfrac12\log z.
+\]
+Markov's inequality yields $H\ge A/2$. In the ranges used here $z^2\le X$, giving the upper bound $4X/A$.
+
+For $v$ and $N-uv$ the two forbidden classes are $0$ and $Nu^{-1}$ modulo $\ell\le w$, merging when $\ell\mid N$. Both prime values exceed $z$. The product $A$ is bounded below by a constant times
+$B(N)^{-1}\prod_{2<\ell\le w}(1-2/\ell)^{-1}$, which is $\gg L^2/B(N)$ by Mertens' product formula \cite[Theorem 3.4]{kouk}. This proves the uniform upper bound. For fixed $a\in(2/5,1/2)$,
+\[
+ \sum_{N^a<u\le\sqrt N}\frac1u=\log(1/(2a))+o(1).
+\]
+Choose $a$ sufficiently close to $1/2$ that $C\log(1/(2a))<b/4$. Summation of the upper bound and subtraction from $E$ prove the claim.
+\end{proof}
+
+\begin{theorem}[Refined pair correlation]\label{thm:pair}
+There exist absolute constants $0<\eta<1/10$ and $c>0$ such that for every sufficiently large counterexample, two primes $y<u_1<u_2\le2u_1$ have at least $cN^{1/2+\eta}/L$ common prime neighbors $v>u_2$ with $N-u_iv>\sqrt N$ prime for $i=1,2$. The same pair satisfies
+\[
+ u_2\ll N^{1/2-\eta}\frac{l^3}{L^2}.
+\]
+\end{theorem}
+\begin{proof}
+Use $a$ from Lemma \ref{lem:sieve} and set $\eta=1/2-a$. Applying the argument of Lemma \ref{lem:pair} only to $u\le N^a$ gives
+\[
+ N/L^2\ll E_a\ll N^{9/10}/L+N^{(1+a)/2}\sqrt T/L^{3/2},
+\]
+so a pair within one dyadic interval has $T\gg N^{1-a}/L$ common neighbors. For the same pair put $X=N/u_2$ and $D=6Nu_1u_2(u_2-u_1)$. For $\ell\le w$ not dividing $D$, the three forms $v,N-u_1v,N-u_2v$ exclude three distinct classes $0,Nu_1^{-1},Nu_2^{-1}$. For $\ell\mid D$ impose no restriction. The preceding sieve argument and $1-3/\ell\le(1-1/\ell)^3$ give
+\[
+ T\ll\frac{N}{u_2L^3}\prod_{\ell\mid D}(1-1/\ell)^{-3}
+ \ll\frac{Nl^3}{u_2L^3}.
+\]
+Indeed $D\le6N^{5/2}$; Mertens' formula handles $\ell\le L$, while $\sum_{\ell\mid D,\ \ell>L}1/\ell=O(1)$. Comparison proves the asserted bound on $u_2$. The two bounds remain compatible for smaller $u_2$ and do not yield a contradiction.
+\end{proof}
+
+\subsection{Local obstructions in the complementary values}
+For the pair in Theorem \ref{thm:pair} and a common neighbor $v$, write $p_i=N-u_iv$. The least prime divisor $\ell$ of the composite number $N-v$ satisfies
+\begin{equation}\label{eq:divisor}
+ \ell<\sqrt N,\qquad v\equiv N\pmod\ell,\qquad
+ \ell\nmid N(u_1-1)(u_2-1).
+\end{equation}
+Indeed, if $v\mid N$, then $p_1=p_2=v$, contradicting $p_1-p_2=(u_2-u_1)v>0$. Thus $(N-v,N)=1$. If $\ell\mid u_i-1$, then $\ell\mid p_i$, which is impossible since $\ell<\sqrt N<p_i$.
+
+If $3\nmid N$ and $u_1,u_2\equiv2\pmod3$, primality of $v$ and $p_i$ forces $v\equiv N\pmod3$; every complementary value $N-v$ is then divisible by $3$. Increasing the number of neighbors alone cannot guarantee a prime complement.
+\begin{example}
+For $N=524$, take $u_1=5,u_2=11$ and $v=17,23$. The four values $N-u_iv$ are $439,409,337,271$, all prime, whereas $524-17=507$ and $524-23=501$ are divisible by $3$. Since $524=3+521$, the example illustrates only the congruence obstruction, not a counterexample to Goldbach.
+\end{example}
+For any retained edge, all three primes exceed $3$. If $N\equiv0\pmod3$, neither $N-u$ nor $N-v$ is divisible by $3$. If $N\equiv1\pmod3$, then $uv\equiv2\pmod3$, so at least one complement avoids $3$. If $N\equiv2\pmod3$, the factors are either both $1$ or both $2$ modulo $3$; in the former case both complements avoid $3$, and in the latter neither does. Avoiding $3$ does not ensure avoidance of all prime divisors up to the square root.
+
+\subsection{Growing-order correlations}
+\begin{theorem}\label{thm:high}
+With $a=1/2-\eta$ as above, let
+\[
+ k=\left\lfloor\frac{\eta L}{4\log L}\right\rfloor,
+ \qquad M_k=\prod_{\ell\le k+2}\ell.
+\]
+For every sufficiently large counterexample there are $k$ distinct primes $y<u_1<\cdots<u_k\le N^a$ in one dyadic interval, congruent modulo $M_k$, with at least $N^{1/2+\eta/2}$ common prime neighbors $v>u_k$ such that every $N-u_iv>\sqrt N$ is prime.
+\end{theorem}
+\begin{proof}
+Partition the $E_a\gg N/L^2$ edges by dyadic interval $(R,2R]$ and residue class $b\pmod{M_k}$ of $u$. Write $X_{R,b}$ for the number of smaller vertices in a group and $Y_R=\pi(N/R)$ for an upper bound on the number of larger vertices. Then $\sum_bX_{R,b}\ll R/L$ and $Y_R\ll N/(RL)$. Let $T_k$ be the maximum common-neighbor count of $k$ distinct vertices in one group, or zero if there is no such group. For the falling factorial $(d)_k=d(d-1)\cdots(d-k+1)$, zero for $d<k$, one has
+\[
+ \sum_v(d_v)_k\le T_kX_{R,b}^k,\qquad d\le k-1+(d)_k^{1/k}.
+\]
+H\"older's inequality bounds the group edge count by
+$(k-1)Y_R+X_{R,b}Y_R^{1-1/k}T_k^{1/k}$.
+Summing over groups, using $\sum R^{-1}\ll N^{-1/10}$ and $\sum R^{1/k}\ll kN^{a/k}$, gives
+\begin{equation}\label{eq:high}
+ E_a\ll \frac{kM_kN^{9/10}}L+
+ \frac{kT_k^{1/k}N^{1-(1-a)/k}}{L^{2-1/k}}.
+\end{equation}
+The constants are independent of $k$. Chebyshev's estimate gives $\log M_k\ll k=o(L)$, so the first term is $o(N/L^2)$. Comparison yields
+\[
+ T_k\ge \frac{N^{1-a}}L(c/k)^k
+\]
+for an absolute $c>0$. Since $k\log(k/c)=(\eta/4+o(1))L$, the claimed lower bound follows.
+\end{proof}
+
+Consider the $k+2$ linear forms
+\[
+ t,\quad N-t,\quad N-u_1t,\ldots,N-u_kt.
+\]
+For primes $\ell>k+2$, each form excludes at most one class. This holds even if $\ell=u_i$, because $u_i\nmid N$ (otherwise $u_i$ divides the larger prime $N-u_iv$). If $\ell\le k+2$, the common class $b$ of the $u_i$ is invertible and the excluded classes are $0,N,Nb^{-1}$. For $\ell\ge5$ they do not exhaust all classes, and for $\ell\mid N$ only zero is excluded. The only possible local obstruction is $\ell=3$, $3\nmid N$, $b\equiv-1\pmod3$. In particular, when $6\mid N$, the Chinese remainder theorem gives a class avoiding any specified finite collection of primes. It does not follow that any of the known common neighbors lies in this class.
+
+\section{Pointwise bounds and an explicit sufficient condition}
+\begin{proposition}\label{prop:point}
+For all sufficiently large even $N$, $|J_N|\ll NB(N)\ll N\log\log N$.
+\end{proposition}
+\begin{proof}
+Apply the two-form sieve argument of Lemma \ref{lem:sieve} to $p,N-p$ when both exceed $N^{1/40}$, allowing the $O(N^{1/40})$ endpoint values separately. This yields $G(N)\ll B(N)N/L^2$. Mertens' estimate gives $\sum_{y<r<\sqrt q}1/r\le\log5+O(1/L)$ uniformly in $q\le N$. Hence $0\le P_N\ll NB(N)$. For $S_N$, terms with $p\le\sqrt N$ have total weight at most $\sqrt N L^2$. For all other terms use $E_u\ll B(N)N/(uL^2)$, whose upper-bound proof did not require the counterexample hypothesis, and sum the weights bounded by $L^2$. Thus $S_N\ll NB(N)$. Apply Lemma \ref{lem:major} to $I_N=P_N-S_N$. Finally $B(N)$ differs from $\prod_{\ell\mid N}(1-1/\ell)^{-1}$ by a bounded factor, since the local ratio at odd primes is $1+1/[\ell(\ell-2)]$. Mertens' formula for $\ell\le L$ and $\sum_{\ell\mid N,\ \ell>L}1/\ell=O(1)$ give $B(N)\ll l$.
+\end{proof}
+\begin{proposition}[Quantitative upper bound]\label{prop:threshold}
+For all sufficiently large even $N$,
+\begin{equation}\label{eq:threshold}
+ J_N\le(\log5+1/2+o(1))L^2G(N)
+ -(0.3445C_2-o(1))B(N)N.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The quantitative version of Chen's theorem in \cite{halberstam} used in the original note gives at least $0.689C_2B(N)N/L^2$ candidates $p$ with $N-p$ prime or a product of two primes exceeding $y$. The possible value $N-p=1$ affects at most one term. Discard candidates with $p$ or $N-p<N/L^3$, and squares of $N-p$; these exclusions cost at most $2N/L^3+\sqrt N+O(1)$ terms. Discarding prime pairs costs at most $G(N)$ further terms. For every retained semiprime $uv$, $u<v$, one has $(\log p)(\log v)\ge\tfrac12(L-3l)^2$. This bounds $S_N$ below. Substitution into \eqref{eq:I}, the upper bound $P_N\le (\log5+O(1/L))L^2G(N)$, and Lemma \ref{lem:major} establish \eqref{eq:threshold}, since $B(N)\ge1$.
+\end{proof}
+
+A bound $J_N\ge-0.34 C_2B(N)N$ would therefore imply $G(N)\gg B(N)N/L^2$. Since the factors of $C_2$ occur among the factors of the Wallis product, $C_2\ge\prod_{j\ge1}(1-1/(2j)^2)=2/\pi$. For a counterexample, \eqref{eq:threshold} implies $J_N/N\le-0.689/\pi+o(1)$. Thus the simpler sufficient target is
+\begin{equation}\label{eq:target}
+ J_N\ge -N/5.
+\end{equation}
+This remains an unproved pointwise lower bound for all sufficiently large even $N$.
+
+\begin{theorem}[Central representations]\label{thm:central}
+For all sufficiently large even $N$, the inequality \eqref{eq:target} implies
+\[
+ G_c(N)\ge\frac{B(N)N}{100L^2}.
+\]
+\end{theorem}
+\begin{proof}
+For central pairs, $\log p,\log q\in[L-3l,L]$, and Mertens' estimate uniformly gives $\sum_{y<r<\sqrt q}1/r=\log5+O(l/L)$. There are at most $2N/L^3+O(1)$ noncentral ordered pairs. Combining these facts with Proposition \ref{prop:point}'s sieve estimate yields
+\begin{equation}\label{eq:positive}
+ P_N=(\log5)L^2G_c(N)+O(NB(N)l/L).
+\end{equation}
+From the Chen candidates remove central pairs, endpoints, squares, and candidates with $p\mid N$. At least
+$0.689C_2B(N)N/L^2-G_c(N)-2N/L^3-\sqrt N-O(L)$ remain. Equality of a smaller prime factor to $N^{1/10}$ is impossible for a sufficiently large even $N$. Each remaining contribution to $S_N$ is at least $(L-3l)^2/2$. Consequently
+\begin{equation}\label{eq:central}
+ J_N\le(\log5+1/2)L^2G_c(N)-0.3445C_2B(N)N
+ +O(NB(N)l/L).
+\end{equation}
+The factor with denominator $8$ does not occur in $C_2$, since $9$ is composite. Therefore $C_2\ge(2/\pi)(64/63)>64/99$, using $\pi<22/7$. Also $\log5<5/3$. If $G_c(N)<B(N)N/(100L^2)$, the normalized margin below $-NB(N)/5$ is at least
+\[
+ \frac{689}{2000}\frac{64}{99}-\frac15-\frac{13}{600}
+ =\frac{103}{99000}>0,
+\]
+up to an $O(l/L)$ error. For large $N$ that error is smaller than half the margin. Since $B(N)\ge1$, this contradicts \eqref{eq:target}.
+\end{proof}
+The factors $u_i,v$ selected in Theorem \ref{thm:high} are below $N^{9/10}<N/L^3$ for sufficiently large $N$. A Goldbach pair formed directly by taking one such factor and its complement would not be counted by $G_c(N)$.
+
+\section{An almost-all minor-arc estimate}
+The weight and minor arcs depend on $N$, so an averaging argument must first control this dependence.
+\begin{theorem}\label{thm:average}
+For any fixed $A,B>0$, the number of even integers $X<N\le2X$ with $|J_N|>X/(\log X)^B$ is $O_{A,B}(X/(\log X)^A)$.
+\end{theorem}
+\begin{proof}
+Put $Y=2X$ and $L_X=\log X$. Let $F_Y$ be $F$ with upper limit $Y$, and $W_{Y,z}$ be the weight sum with length $Y$ and lower factor cutoff $z$, where $X^{1/10}\le z\le (2X)^{1/10}$. For any fixed $K,D>0$, take $P=L_X^K$. Uniformly in $z$,
+\begin{equation}\label{eq:uniform}
+ \int_{\M(P;Y)}|F_YW_{Y,z}|\dd\alpha\ll_{K,D}X/L_X^D.
+\end{equation}
+Indeed, the main terms in the two progressions still cancel separately for each smaller factor. Siegel--Walfisz supplies an error $O_{K,H}((t/r)/L_X^H)$ for arbitrary fixed $H$, since all relevant endpoints exceed $z$ (with an endpoint equal to $z$ also allowed). Summing in $r$ and using the reciprocal-prime bound yields $O_{K,H}(X/L_X^H)$ per residue class. Partial summation and the arc integration as in Lemma \ref{lem:major} bound the integral by $O_{K,H}(XP^3/L_X^H)$. Choose $H>D+3K$. The same reasoning with the original $Q_N=\log N$ gives $|I_N-J_N|\ll_D X/L_X^D$ uniformly.
+
+Divide $(X,2X]$ into $H_0=\lceil L_X^{B+4}\rceil$ equal subintervals with left endpoints $x_j$. Put $z_j=x_j^{1/10}$ and let $I_j(n)$ be the full $n$th Fourier coefficient of $F_YW_{Y,z_j}$. Increasing the length to $Y$ does not affect the $N$th coefficient because $p+m=N$ and both indices are positive. The difference from $I_N$ comes only from factors $z_j<r\le N^{1/10}$. For each such $r$, the absolute change in either part of the coefficient is $O(YL_X^2/r)$, using the weight bounds and, for the semiprime part, at most $Y/r$ integer choices. The relative width of the factor interval is $O(1/H_0)$. Even summing over all integers gives, for $N$ in subinterval $j$,
+\begin{equation}\label{eq:freeze}
+ |I_N-I_j(N)|\ll XL_X^2(H_0^{-1}+X^{-1/10})=o(X/L_X^B).
+\end{equation}
+
+Now take $K=A+3B+14$, $P=L_X^K$, and let $\U^*$ be the complement of $\M(P;Y)$. By Dirichlet approximation, every $\alpha\in\U^*$ has a reduced approximant $b/q$ with $P<q\le\lceil Y/P\rceil$ and $|\alpha-b/q|\le q^{-2}$: a denominator at most $P$ would place $\alpha$ in the major arcs. The prime exponential-sum bound \cite[Theorem 17.1 and (18.4)]{mv2} yields
+\[
+ |F_Y(\alpha)|\ll\left(Y/\sqrt q+Y^{4/5}+\sqrt{Yq}\right)(\log Y)^{5/2}
+ \ll_K XL_X^{(5-K)/2}.
+\]
+The squared-weight estimate from Section 3 gives $\int_0^1|W_{Y,z_j}|^2\ll XL_X$ uniformly. Write $J_j^*(n)$ for the $n$th Fourier coefficient of $F_YW_{Y,z_j}\one_{\U^*}$. Bessel's inequality gives
+\[
+ \sum_{n\in\mathbb Z}|J_j^*(n)|^2\le\int_{\U^*}|F_YW_{Y,z_j}|^2\dd\alpha
+ \ll_K X^3L_X^{6-K}.
+\]
+By \eqref{eq:uniform} and \eqref{eq:freeze}, $J_N-J_j^*(N)=o(X/L_X^B)$ uniformly for the corresponding subinterval. Thus each exceptional $N$ satisfies $|J_j^*(N)|>X/(2L_X^B)$ for large $X$. Summation over the $H_0$ intervals gives an exceptional count
+\[
+ O_{A,B}(H_0XL_X^{6-K+2B})=O_{A,B}(X/L_X^A),
+\]
+as required.
+\end{proof}
+In particular, the estimate $J_N=o(N)$ holds outside an exceptional set in this quantitative sense. It does not exclude any individual even integer from that exceptional set. The high-order correlations in Theorem \ref{thm:high} do not by themselves propagate Goldbach counterexamples: every graph edge gives a prime pair $p_i+v=N-(u_i-1)v$ with $p_i=N-u_iv$, a representation of a different integer. Classical results on the Goldbach exceptional set are discussed in the work of Montgomery and Vaughan \cite{mv2,mv1975}.
+
+\section{Finite interval-arithmetic checks}
+Using the original weight \eqref{eq:weight} and the minor arcs with $Q=\log N$, the original computation reports the rigorous enclosures
+\begin{align*}
+ -1.12414872&\le J_{708}/708\le-1.12414871,\\
+ -0.28562993&\le J_{10000}/10000\le-0.28562992.
+\end{align*}
+Both values fail \eqref{eq:target}, yet $708=7+701$ and $10000=59+9941$. They cannot determine whether the proposed lower bound holds beyond a sufficiently large threshold.
+
+\subsection{Integration formula}
+Let $f(p)=\log p$ for primes and zero for other integers, extending both $f$ and $w_N$ by zero outside $[1,N)$. Put
+\[
+ C_h=\sum_{p+m=N+h}f(p)w_N(m),\qquad
+ c_d(h)=\sum_{j\mid(d,h)}j\mu(d/j).
+\]
+For the two tested $N$, $2Q^2<N$, so the major arcs are disjoint. Direct integration of the characters over the arcs gives
+\begin{align*}
+ J_N&=C_0-\sum_{h=-N}^NC_hK(h),\\
+ K(0)&=\sum_{d\le Q}\frac{2Q\varphi(d)}{dN},\\
+ K(h)&=\sum_{d\le Q}c_d(h)\frac{\sin(2\pi hQ/(dN))}{\pi h}\quad(h\ne0).
+\end{align*}
+The support tests $r^{10}>N$ and $r^2<q$ are implemented using integer comparisons.
+
+\subsection{Rounding and reproducibility}
+The original computation evaluates logarithms, sines and $\pi$ using 192-bit MPFI interval arithmetic \cite{mpfi}. Endpoints for weights and $K(h)$ are rounded outwards onto the grid $2^{-40}\mathbb Z$. Positive and negative weights are treated separately with exact integer convolution; the radix is checked to prevent carries between coefficients. Interval products use all four endpoint products, and the final division by $N$ is rounded outwards to eight decimal places. The accompanying \texttt{verify\_minor\_arc.py} is the program extracted unchanged from the original PDF attachment. It requires Python 3 on 64-bit Linux with \texttt{libmpfi} and \texttt{libmpfr}. The enclosures above are transcribed from the original note, not a new independent computation in this revision.
+
+\section{An unconditional pointwise lower bound}
+We next quantify the loss incurred by separately bounding the negative contribution for each smaller prime factor.
+\begin{lemma}[A sieve denominator]\label{lem:denominator}
+Let $h_0$ be the multiplicative function supported on squarefree integers with $h_0(2)=1$ and $h_0(\ell)=2/(\ell-2)$ for odd primes. Then
+\[
+ H_0(z):=\sum_{d\le z}h_0(d)=\frac{(\log z)^2}{4C_2}+O(\log(2z)).
+\]
+For the two forms $s,N-rs$ with $N$ even and $r$ an odd prime not dividing $N$, the corresponding large-sieve denominator is at least $H_0(z)/B(Nr)$.
+\end{lemma}
+\begin{proof}
+Write $h_0=(\tau(n)/n)*g$ as a Dirichlet convolution, where $\tau(n)$ is the divisor-counting function. At each prime the local polynomial for $g$ is $(1+h_0(\ell)t)(1-t/\ell)^2$. At odd primes its coefficients of $t,t^2,t^3$ are respectively $4/[\ell(\ell-2)]$, $O(\ell^{-2})$ and $O(\ell^{-3})$. Thus $\sum_n|g(n)|n^{1/4}<\infty$, and multiplication of the local factors at $t=1$ gives $\sum_ng(n)=1/(2C_2)$. Substitution of $\sum_{m\le x}\tau(m)/m=\tfrac12(\log x)^2+O(\log(2x))$ proves the asymptotic formula; absolute convergence controls the truncated tails.
+
+Suppose the local coefficient $h(\ell)$ is decreased from $s_0$ to $t_0$. Let $H^{(\ell)}$ be the sum over terms not containing $\ell$. The denominators before and after the change are $H^{(\ell)}(z)+s_0H^{(\ell)}(z/\ell)$ and $H^{(\ell)}(z)+t_0H^{(\ell)}(z/\ell)$. Positivity gives a ratio at most $(1+s_0)/(1+t_0)$. At odd primes dividing $Nr$, the two forbidden classes merge into one, costing at most $(\ell-1)/(\ell-2)$ per prime. This proves the claimed denominator comparison uniformly in $N,r$, without requiring uniform asymptotics for a varying Euler product.
+\end{proof}
+
+\begin{theorem}\label{thm:lower}
+For all sufficiently large even integers $N$,
+\[
+ J_N\ge (\log5)L^2G_c(N)-16C_2(\log9)B(N)N-O(Nl^2/L).
+\]
+\end{theorem}
+\begin{proof}
+For $y<r\le\sqrt N$, put $X_r=N/r$ and $z=\sqrt{X_r}/\log X_r$. Discard $p=N-rs\le\sqrt N$, of total weight at most $\sqrt N L^2$. All remaining $r$ are coprime to $N$. Next discard $s\le z$; the total discarded weight is at most
+\[
+ O\left(L^2\sum_{r\le\sqrt N}\sqrt{N/r}\right)=O(N^{3/4}L^2).
+\]
+For remaining terms both prime forms exceed $z$. Lemma \ref{lem:denominator}, with the large-sieve numerator $X_r+z^2+O(1)$, bounds the count by
+\[
+ (16C_2+O(l/L))\frac{B(N)X_r}{(\log X_r)^2}.
+\]
+Here $\sqrt N\le X_r<N^{9/10}$, $B(Nr)/B(N)=1+O(N^{-1/10})$, and $\log z=\tfrac12\log X_r-\log\log X_r$. Every weight is at most $L\log X_r$. Partial summation gives
+\[
+ \sum_{y<r\le\sqrt N}\frac1{r(1-\log r/L)}
+ =\int_{1/10}^{1/2}\frac{\dd t}{t(1-t)}+O(1/L)
+ =\log9+O(1/L).
+\]
+Since $B(N)\ll l$, summation and restoration of the discarded terms yield
+\[S_N\le16C_2(\log9)B(N)N+O(Nl^2/L).\]
+Now apply \eqref{eq:positive} and the major-arc estimate.
+\end{proof}
+The argument also bounds the contribution of any designated subset $\mathcal V$ of smaller prime factors in $(y,\sqrt N]$ by
+\[
+ (16C_2+O(l/L))NB(N)\sum_{r\in\mathcal V}\frac1{r(1-\log r/L)}
+ +O(N^{3/4}L^2).
+\]
+In particular, the entire group of $k=O(L/\log L)$ factors from Theorem \ref{thm:high}, including all incident edges, accounts for only $o(N)$ in weighted contributions. Controlling that group alone cannot bridge a fixed linear gap in the target inequality.
+
+\section{A density-one obstruction to graph-based arguments}
+We now test the sufficiency of the graph and major-arc hypotheses themselves by modifying the prime set, not by constructing a counterexample to Goldbach among the actual primes. For a subset $\mathcal A\subseteq\PP$, write $J_N^{\mathcal A}$ for \eqref{eq:J} with each prime variable in $F$ and \eqref{eq:weight} restricted to $\mathcal A$.
+\begin{theorem}[Preserved graph, different signed coefficient]\label{thm:obstruction}
+There exists a fixed subset $\mathcal A\subseteq\PP$ of relative prime density one and infinitely many multiples $N$ of six such that
+\[
+ J_N\ge -N/10,\qquad J_N^{\mathcal A}\le-N/3.
+\]
+For each of these $N$, the full graph of triples $N=p+uv$ with $p>\sqrt N$, $N^{1/10}<u<v$ and $p,u,v$ prime is identical for $\PP$ and $\mathcal A$. The modified major-arc integral is $o(N)$ along the same sequence. In addition the graph has a growing-order common-neighbor configuration for which adjoining $N-v$ creates no local congruence obstruction.
+\end{theorem}
+\begin{proof}
+\emph{Selection of the even integers.} For large $X$, restrict attention to primes satisfying
+\[
+ X/2<p\le X,\quad X^{1/8}<u\le X^{1/4},\quad X/(2u)<v\le X/u,
+ \quad p\equiv-uv\pmod3.
+\]
+Then $X<N=p+uv\le2X$, with $6\mid N$. Let $S_N^*$ be the total weight $(\log p)(\log v)$ of these triples for fixed $N$. For each $u,v$, the prime number theorem modulo three gives a sum of $\log p$ equal to $X/4+o(X)$ uniformly in the two possible nonzero residue classes. For each $u$, the sum of $\log v$ is $(1+o(1))X/(2u)$, uniformly because $X/u\ge X^{3/4}$. Mertens' estimate gives
+\begin{align*}
+ \sum_{\substack{X<N\le2X\\6\mid N}}S_N^*&=(\log2/8+o(1))X^2,\\
+ \sum_{\substack{X<N\le2X\\6\mid N}}N&=X^2/4+O(X).
+\end{align*}
+By Theorem \ref{thm:average}, at most $O(X/(\log X)^2)$ of these integers have $J_N<-N/10$. Proposition \ref{prop:point}'s proof gives $S_N^*\le S_N\ll X\log\log X$, so deleting the exceptional integers costs $o(X^2)$ in total weight. Since $(\log2)/2>1/3+1/81>17/50$, there is an $N$ among the remaining multiples of six satisfying $S_N^*\ge17N/50$.
+
+These edges number at least $17N/(50L^2)$, with smaller factors at most $N^{1/4}$. Apply the growing-order double counting of Theorem \ref{thm:high} to this graph with $a=1/4$ and $k=\lfloor L/(16\log L)\rfloor$. Equation \eqref{eq:high} gives $T_k\ge N^{3/4}(c/k)^k/L=N^{11/16+o(1)}$ or larger. Hence there are at least $N^{2/3}$ common prime neighbors, with the selected smaller factors congruent modulo $M_k$. As $6\mid N$, the local test following Theorem \ref{thm:high} gives admissibility of all the forms including $N-v$ at each prime modulus.
+
+\emph{Deleting complementary primes.} For a selected $N$, define
+\[
+ D=\{q\in\PP:N/2\le q<N,\ N-q\in\PP\}.
+\]
+Deleting $D$ destroys all Goldbach pairs, including the diagonal case when present. It preserves the full graph: a graph vertex $p$ has the composite complement $uv$, and the two factors $u,v$ are less than $N^{9/10}<N/2$. Let $F_D$ and $V_D$ be the exponential sums of the deleted $\log q$ weights and deleted positive weights $w_N(q)$, respectively. No negative weight is affected. The new sums are $F-F_D$ and $W-V_D$, and their full $N$th Fourier coefficient is $-S_N$.
+
+\emph{Major-arc control after deletion.} Uniformly for $d\le L$ and every residue $b$, the sieve gives
+\begin{equation}\label{eq:deleted}
+ \#\{q\in D:q\equiv b\pmod d\}\ll
+ \frac{NB(N)}{dL^2}\left(\frac d{\varphi(d)}\right)^2.
+\end{equation}
+To see this, sieve the forms $q=b+dt$ and $N-q$. At primes not dividing $d$, use the denominator comparison in Lemma \ref{lem:denominator}; at primes dividing $d$, discard the sieve restriction. The latter costs at most a constant times $(d/\varphi(d))^2$, because the product over odd primes of $(1-2/\ell)^{-1}(1-1/\ell)^2$ is bounded. Choose $z=N^{1/8}$; the interval length is $N/d+O(1)$, and at most $2z+O(1)$ endpoint values can be treated separately and absorbed uniformly.
+
+For $T=F_D$ or $V_D$ all single weights are $O(L)$. Orthogonality in $a\bmod d$ bounds $\sum_{a\bmod d}|T(a/d+\beta)|^2$ by $d$ times the maximum absolute weight sum in a residue class times the total absolute weight sum. By \eqref{eq:deleted} and $\#D\ll NB(N)/L^2$,
+\[
+ \sum_{a\bmod d}|T(a/d+\beta)|^2\ll
+ \frac{N^2B(N)^2}{L^2}\left(\frac d{\varphi(d)}\right)^2.
+\]
+Integrate over arcs of length $2L/(dN)$ and use $d/\varphi(d)\ll\log(2d)$, $B(N)\ll l$ to obtain
+\begin{equation}\label{eq:deletedL2}
+ \int_{\M(L;N)}|T|^2\dd\alpha\ll NB(N)^2l^3/L\ll Nl^5/L.
+\end{equation}
+
+On these same major arcs, $\int_{\M}|F|^2\ll Nl^2$. In fact, putting $V(\beta)=\int_0^Ne(t\beta)\dd t$, the Siegel--Walfisz theorem and partial summation give
+\[
+ F(a/d+\beta)=\frac{\mu(d)}{\varphi(d)}V(\beta)+O_H(N/L^H)
+\]
+for arbitrary fixed $H>0$. Partial sums below $\sqrt N$ may be estimated trivially; larger endpoints meet the modulus condition of the theorem. The stated mean-square bound follows from
+\[\int_{\mathbb R}|V(\beta)|^2\dd\beta=N,\qquad \sum_{d\le L}1/\varphi(d)\ll l^2,\qquad |\M|\ll L^2/N.\] Also the residue-class argument underlying \eqref{eq:uniform} gives $\sup_{\M}|W|\ll_H N/L^H$. With $|F-F_D|\ll N$ and Cauchy--Schwarz applied to \eqref{eq:deletedL2},
+\begin{equation}\label{eq:adjusted}
+ \int_{\M}|(F-F_D)(W-V_D)|\dd\alpha\ll Nl^4/\sqrt L=o(N).
+\end{equation}
+More explicitly, the terms involving $V_D$ are bounded by a constant times $N(l^{7/2}/\sqrt L+l^5/L)$, which is absorbed in \eqref{eq:adjusted}. Thus the modified minor-arc coefficient is at most $-S_N+O(Nl^4/\sqrt L)$.
+
+\emph{A fixed density-one subset.} Recursively choose an increasing sequence of the selected integers $N_j$ with $N_j>N_{j-1}^{20}$, sufficiently large at every step, and delete all corresponding $D_j$ from $\PP$ to obtain $\mathcal A$. The intervals $[N_j/2,N_j)$ are disjoint. Moreover,
+\[\#D_j\ll N_j\log\log N_j/(\log N_j)^2.\] For $N_j/2\le x<N_{j+1}/2$, the total deletion count is at most $\#D_j+N_{j-1}$. It follows that
+\[
+ \#\{p\le x:p\in\PP\setminus\mathcal A\}=o(x/\log x).
+\]
+At $N=N_j$, later deletions lie beyond $N$. Earlier deletions are below $N_j^{1/10}$, so they affect neither the support or factor variables of $W$, nor the retained graph. Their effect on $F$ is at most $O(N_{j-1})$ by Chebyshev's bound. Since $|W-V_D|\ll N$ and $|\M|\ll L^2/N$, the additional major-arc error is $O(N_{j-1}L^2)$. All positive contributions to the full coefficient are zero and the selected weight $S_N^*$ remains intact. Choose $N_j$ sufficiently large that the combined major-arc error is less than $N_j/300$. Therefore the same $N_j$ satisfies
+\[
+ J_{N_j}\ge-N_j/10,\qquad
+ J_{N_j}^{\mathcal A}\le-17N_j/50+N_j/300<-N_j/3.
+\]
+This proves the assertions.
+\end{proof}
+
+The construction provides a countermodel to an inference from the full semiprime graph, its common-neighbor structures, local admissibility, and small major-arc contribution alone to the proposed minor-arc threshold. It does not establish that the actual primes violate the asymptotic bound \eqref{eq:target}. Any argument of this kind that proves the desired pointwise result must use additional information capable of distinguishing the primes from the constructed subset, in particular information on central complementary prime pairs outside the graph.
+
+\section{Conclusion and open problem}
+The signed weighting turns the Chen-theorem contribution for a hypothetical Goldbach counterexample into a negative coefficient of linear size. The resulting minor-arc problem has a quantitative sufficient threshold, and the graph of prime--semiprime representations is forced to have high-order correlations. Nevertheless, neither the almost-all estimate nor the unconditional pointwise lower bound obtained here excludes exceptional integers. The density-one construction explains why the preserved graph and major-arc information alone are insufficient to close this gap.
+
+The main unresolved estimate in this formulation is $J_N\ge-N/5$ for every sufficiently large even $N$. Even a proof of this asymptotic assertion would still require coverage of the finite range below the resulting threshold to establish the full binary Goldbach conjecture. The present note claims neither such a proof nor a verified priority claim for its intermediate results.
+
+\section*{Code and verification statement}
+The accompanying Python file is reproduced from the original research note. This English revision reorganizes and translates the supplied arguments; it does not certify the proofs, citation constants, numerical enclosures, or novelty independently. The named references and their theorem numbers are retained from the source and should be checked against the cited editions before formal submission. The original work involved AI-assisted research; a precise authorship and AI contribution statement should be completed by the submitting author.
+
+\begin{thebibliography}{99}
+\bibitem{halberstam} H. Halberstam, \emph{A proof of Chen's theorem}, Ast\'erisque 24--25 (1975), \S1.
+\bibitem{mv1} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I}, Corollary 13.8, equation (13.23).
+\bibitem{assing} E. Assing, \emph{Topics in Analytic Number Theory}, Theorem 26 (Siegel--Walfisz theorem).
+\bibitem{kedlaya} K. S. Kedlaya, \emph{Notes on Analytic Number Theory}, Theorem 16.4.
+\bibitem{kouk} D. Koukoulopoulos, \emph{The Distribution of Prime Numbers}, Theorem 3.4.
+\bibitem{mv2} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory II}, Theorem 17.1 and equation (18.4).
+\bibitem{mv1975} H. L. Montgomery and R. C. Vaughan, 1975 paper on the exceptional set in Goldbach's problem (bibliographic reference indicated in the original note; full details to be verified).
+\bibitem{mpfi} \emph{MPFI: Multiple Precision Interval Arithmetic}, SageMath software documentation.
+\end{thebibliography}
+\end{document}
